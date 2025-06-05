@@ -1,0 +1,914 @@
+{
+	"info": {
+		"name": "Coba Metal",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"description": "Example requests for the Coba Metal API. All saved responses are synthetic. Set the collection variables before sending a request."
+	},
+	"item": [
+		{
+			"name": "Get USD/MXN FX",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-Coba-Metal-API-Key",
+						"value": "{{metal-api-key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{api-url}}/metal/fx",
+					"host": [
+						"{{api-url}}"
+					],
+					"path": [
+						"metal",
+						"fx"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Coba-Metal-API-Key",
+								"value": "{{metal-api-key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api-url}}/metal/fx",
+							"host": [
+								"{{api-url}}"
+							],
+							"path": [
+								"metal",
+								"fx"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"value\": \"20.00\",\n    \"created_at\": \"2025-01-01T12:00:00.000Z\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get User Details",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-Coba-Metal-API-Key",
+						"value": "{{metal-api-key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{api-url}}/members/{{member-fp-id}}",
+					"host": [
+						"{{api-url}}"
+					],
+					"path": [
+						"members",
+						"{{member-fp-id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Coba-Metal-API-Key",
+								"value": "{{metal-api-key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api-url}}/metal/members/{{member-fp-id}}",
+							"host": [
+								"{{api-url}}"
+							],
+							"path": [
+								"metal",
+								"members",
+								"{{member-fp-id}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"name\": \"Jane Doe\",\n    \"last_name\": \"Doe\",\n    \"email\": \"jane.doe@example.com\",\n    \"gender\": \"female\",\n    \"birthdate\": \"1990-01-01\",\n    \"national_id\": null,\n    \"taxpayer_id\": null,\n    \"phone_number\": null,\n    \"address_street\": \"Av. Ejemplo 123\",\n    \"address_line2\": \"Col. Centro\",\n    \"address_city\": \"Ciudad de México\",\n    \"address_state\": \"CDMX\",\n    \"address_postal_code\": \"01000\",\n    \"foot_print_id\": \"fp_id_test_EXAMPLE000000000000\",\n    \"country_of_residence\": \"MX\",\n    \"id_type\": \"passport\",\n    \"id_document\": null,\n    \"selfie_image\": null,\n    \"id_document_front\": null,\n    \"id_document_back\": null\n}"
+				}
+			]
+		},
+		{
+			"name": "Perform SPEI",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Coba-Metal-API-Key",
+						"value": "{{metal-api-key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{api-url}}/metal/transactions",
+					"host": [
+						"{{api-url}}"
+					],
+					"path": [
+						"metal",
+						"transactions"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Coba-Metal-API-Key",
+								"value": "{{metal-api-key}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"transaction\": {\n        \"amount\": \"100.00\",\n        \"account_number\": \"000000000000000000\",\n        \"account_holder\": \"Jane Doe\",\n        \"kind\": \"spei\",\n        \"description\": \"Example payment\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api-url}}/transactions",
+							"host": [
+								"{{api-url}}"
+							],
+							"path": [
+								"transactions"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"amount\": \"100.00\",\n    \"account_number\": \"000000000000000000\",\n    \"account_holder\": \"Jane Doe\",\n    \"kind\": \"spei\",\n    \"description\": \"Example payment\",\n    \"created_at\": \"2025-01-01T12:00:00.000Z\",\n    \"status\": \"pending\",\n    \"token\": \"EXAMPLE_TRANSACTION_TOKEN\",\n    \"provider_transaction_id\": null\n}"
+				}
+			]
+		},
+		{
+			"name": "Create ACH Receiving Account",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Coba-Metal-API-Key",
+						"value": "{{metal-api-key}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"ach_receiving_account\": {\n        \"account_holder\": \"Jane Doe\",\n        \"account_number\": \"000000000000000000\",\n        \"routing_number\": \"110000000\",\n        \"account_type\": \"checking\",\n        \"amount\": \"100.00\"\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{api-url}}/metal/members/{{member-fp-id}}/ach_receiving_accounts",
+					"host": [
+						"{{api-url}}"
+					],
+					"path": [
+						"metal",
+						"members",
+						"{{member-fp-id}}",
+						"ach_receiving_accounts"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Coba-Metal-API-Key",
+								"value": "{{metal-api-key}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"ach_receiving_account\": {\n        \"account_holder\": \"Jane Doe\",\n        \"account_number\": \"000000000000000000\",\n        \"routing_number\": \"110000000\",\n        \"account_type\": \"checking\",\n        \"amount\": \"100.00\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api-url}}/metal/members/{{member-fp-id}}/ach_receiving_accounts",
+							"host": [
+								"{{api-url}}"
+							],
+							"path": [
+								"metal",
+								"members",
+								"{{member-fp-id}}",
+								"ach_receiving_accounts"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"amount\": 100.0,\n    \"account_holder\": \"Jane Doe\",\n    \"account_number\": \"000000000000000000\",\n    \"counterparty_id\": 1,\n    \"routing_number\": \"110000000\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Transactions",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-Coba-Metal-API-Key",
+						"value": "{{metal-api-key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{api-url}}/metal/transactions/{{transaction-token}}",
+					"host": [
+						"{{api-url}}"
+					],
+					"path": [
+						"metal",
+						"transactions",
+						"{{transaction-token}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get Transaction",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Coba-Metal-API-Key",
+								"value": "{{metal-api-key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api-url}}/metal/transactions",
+							"host": [
+								"{{api-url}}"
+							],
+							"path": [
+								"metal",
+								"transactions"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": [\n        {\n            \"amount\": \"100.00\",\n            \"usd_amount\": null,\n            \"account_number\": \"000000000000000000\",\n            \"account_holder\": \"Jane Doe\",\n            \"kind\": \"spei\",\n            \"description\": \"Example payment\",\n            \"created_at\": \"2025-01-01T12:00:00.000Z\",\n            \"status\": \"pending\",\n            \"token\": \"EXAMPLE_TRANSACTION_TOKEN\",\n            \"provider_transaction_id\": null\n        }\n    ],\n    \"metadata\": {\n        \"prev_url\": \"/metal/transactions?page=\",\n        \"next_url\": \"/metal/transactions?page=2\",\n        \"count\": 1,\n        \"page\": 1,\n        \"next\": 2\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Account",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-Coba-Metal-API-Key",
+						"value": "{{metal-api-key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{api-url}}/account",
+					"host": [
+						"{{api-url}}"
+					],
+					"path": [
+						"account"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Coba-Metal-API-Key",
+								"value": "{{metal-api-key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api-url}}/account",
+							"host": [
+								"{{api-url}}"
+							],
+							"path": [
+								"account"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"currency_code\": \"USD\",\n        \"balance\": 100.0\n    },\n    {\n        \"currency_code\": \"MXN\",\n        \"balance\": 100.0\n    },\n    {\n        \"currency_code\": \"EUR\",\n        \"balance\": 100.0\n    },\n    {\n        \"currency_code\": \"CAD\",\n        \"balance\": 100.0\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Get Quote",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Coba-Metal-API-Key",
+						"value": "{{metal-api-key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{api-url}}/quotes?amount=5&currency_i_have=USD&currency_to_pay=MXN",
+					"host": [
+						"{{api-url}}"
+					],
+					"path": [
+						"quotes"
+					],
+					"query": [
+						{
+							"key": "amount",
+							"value": "5"
+						},
+						{
+							"key": "currency_i_have",
+							"value": "USD"
+						},
+						{
+							"key": "currency_to_pay",
+							"value": "MXN"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Coba-Metal-API-Key",
+								"value": "{{metal-api-key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api-url}}/quotes?amount=5&currency_i_have=USD&currency_to_pay=MXN",
+							"host": [
+								"{{api-url}}"
+							],
+							"path": [
+								"quotes"
+							],
+							"query": [
+								{
+									"key": "amount",
+									"value": "5"
+								},
+								{
+									"key": "currency_i_have",
+									"value": "USD"
+								},
+								{
+									"key": "currency_to_pay",
+									"value": "MXN"
+								}
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"wid\": \"00000000000000000000000000000000\",\n    \"display_rate\": 20.0,\n    \"amount_currency\": \"MXN\",\n    \"cost\": 100.0,\n    \"cost_currency\": \"USD\",\n    \"amount\": \"100.00\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Conversion",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Coba-Metal-API-Key",
+						"value": "{{metal-api-key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{api-url}}/conversions?wid={{wid}}",
+					"host": [
+						"{{api-url}}"
+					],
+					"path": [
+						"conversions"
+					],
+					"query": [
+						{
+							"key": "wid",
+							"value": "{{wid}}"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Coba-Metal-API-Key",
+								"value": "{{metal-api-key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api-url}}/conversions?wid={{wid}}",
+							"host": [
+								"{{api-url}}"
+							],
+							"path": [
+								"conversions"
+							],
+							"query": [
+								{
+									"key": "wid",
+									"value": "{{wid}}"
+								}
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"amount\": \"100.00\",\n    \"currency\": \"USD\",\n    \"final_amount\": \"100.00\",\n    \"final_currency\": \"MXN\",\n    \"foreign_exchange\": 20.0,\n    \"created_at\": \"2025-01-01T12:00:00.000Z\",\n    \"status\": \"pending\",\n    \"monex_transaction_id\": \"0000000000\",\n    \"id\": \"EXAMPLE_ID\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Send Payment",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Coba-Metal-API-Key",
+						"value": "{{metal-api-key}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"payment\": {\n        \"recipient_id\": 1,\n        \"email\": \"jane.doe@example.com\",\n        \"wid\": \"00000000000000000000000000000000\",\n        \"description\": \"Example payment\"\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{api-url}}/payments",
+					"host": [
+						"{{api-url}}"
+					],
+					"path": [
+						"payments"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Coba-Metal-API-Key",
+								"value": "{{metal-api-key}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"payment\": {\n        \"recipient_id\": 1,\n        \"email\": \"jane.doe@example.com\",\n        \"wid\": \"00000000000000000000000000000000\",\n        \"description\": \"Example payment\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api-url}}/payments",
+							"host": [
+								"{{api-url}}"
+							],
+							"path": [
+								"payments"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"amount\": \"100.00\",\n    \"currency\": \"USD\",\n    \"final_amount\": \"100.00\",\n    \"final_currency\": \"MXN\",\n    \"created_at\": \"2025-01-01T12:00:00.000Z\",\n    \"status\": \"pending\",\n    \"id\": \"EXAMPLE_ID\",\n    \"foreign_exchange\": \"20.00\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Recipients List",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-Coba-Metal-API-Key",
+						"value": "{{metal-api-key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{api-url}}/recipients",
+					"host": [
+						"{{api-url}}"
+					],
+					"path": [
+						"recipients"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Coba-Metal-API-Key",
+								"value": "{{metal-api-key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api-url}}/recipients",
+							"host": [
+								"{{api-url}}"
+							],
+							"path": [
+								"recipients"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": [\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\",\n            \"recipient_alias\": \"Jane - Example Bank\",\n            \"email\": \"jane.doe@example.com\",\n            \"phone_number\": null,\n            \"currency\": \"MXN\",\n            \"default\": false,\n            \"bank_details\": {\n                \"clabe\": \"000000000000000000\",\n                \"bank_code\": \"40000\"\n            },\n            \"identifier\": \"EXAMPLE BANK ***0000\",\n            \"needs_update\": true\n        }\n    ],\n    \"metadata\": {\n        \"prev_url\": \"/metal/recipients?page=\",\n        \"next_url\": \"/metal/recipients?page=\",\n        \"count\": 1,\n        \"page\": 1,\n        \"next\": null\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Recipient",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-Coba-Metal-API-Key",
+						"value": "{{metal-api-key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{api-url}}/recipients/{{recipient-id}}",
+					"host": [
+						"{{api-url}}"
+					],
+					"path": [
+						"recipients",
+						"{{recipient-id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Coba-Metal-API-Key",
+								"value": "{{metal-api-key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api-url}}/recipients/{{recipient-id}}",
+							"host": [
+								"{{api-url}}"
+							],
+							"path": [
+								"recipients",
+								"{{recipient-id}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"name\": \"Jane Doe\",\n    \"recipient_alias\": \"Jane - Example Bank\",\n    \"email\": \"jane.doe@example.com\",\n    \"phone_number\": null,\n    \"currency\": \"MXN\",\n    \"default\": false,\n    \"bank_details\": {\n        \"clabe\": \"000000000000000000\",\n        \"bank_code\": \"40000\"\n    },\n    \"identifier\": \"EXAMPLE BANK ***0000\",\n    \"needs_update\": true\n}"
+				}
+			]
+		},
+		{
+			"name": "Create Recipient",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Coba-Metal-API-Key",
+						"value": "{{metal-api-key}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"recipient\": {\n        \"currency\": \"MXN\",\n        \"name\": \"Jane Doe\",\n        \"recipient_alias\": \"Jane - Example Bank\",\n        \"email\": \"jane.doe@example.com\",\n        \"purpose_id\": \"33\",\n        \"purpose_description\": \"Send funds to Mexico\",\n        \"country\": \"Mexico\",\n        \"street\": \"Av. Ejemplo 123\",\n        \"city\": \"Hidalgo\",\n        \"state\": \"CDMX\",\n        \"postal_code\": \"12345\",\n        \"clabe\": \"000000000000000000\"\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{api-url}}/recipients",
+					"host": [
+						"{{api-url}}"
+					],
+					"path": [
+						"recipients"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Coba-Metal-API-Key",
+								"value": "{{metal-api-key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api-url}}/recipients/{{recipient-id}}",
+							"host": [
+								"{{api-url}}"
+							],
+							"path": [
+								"recipients",
+								"{{recipient-id}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"name\": \"Jane Doe\",\n    \"recipient_alias\": \"Jane - Example Bank\",\n    \"email\": \"jane.doe@example.com\",\n    \"phone_number\": null,\n    \"currency\": \"MXN\",\n    \"default\": false,\n    \"bank_details\": {\n        \"clabe\": \"000000000000000000\",\n        \"bank_code\": \"40000\"\n    },\n    \"identifier\": \"EXAMPLE BANK ***0000\",\n    \"needs_update\": true\n}"
+				}
+			]
+		},
+		{
+			"name": "Purposes",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-Coba-Metal-API-Key",
+						"value": "{{metal-api-key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{api-url}}/purposes",
+					"host": [
+						"{{api-url}}"
+					],
+					"path": [
+						"purposes"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Coba-Metal-API-Key",
+								"value": "{{metal-api-key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api-url}}/purposes",
+							"host": [
+								"{{api-url}}"
+							],
+							"path": [
+								"purposes"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": [\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Jane Doe\"\n        }\n    ]\n}"
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{metal-token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "api-url",
+			"value": "https://sandbox.api.coba.ai",
+			"type": "string"
+		},
+		{
+			"key": "metal-api-key",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "metal-token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "member-fp-id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "transaction-token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "recipient-id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "wid",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
